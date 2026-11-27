@@ -1,5 +1,4 @@
 const env = require('./utils/config')
-
 const hasDatabaseUrl = Boolean(env.DATABASE_URL)
 const hasDatabaseCredentials = Boolean(
   env.DB_HOST && env.DB_NAME && env.DB_USER && env.DB_PASSWORD,

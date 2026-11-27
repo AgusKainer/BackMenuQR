@@ -19,6 +19,17 @@ the checkout.
 5. Open `/admin` in the frontend and sign in as the initial owner. The owner can
    create employee accounts from the admin panel.
 
+## Railway frontend connection
+
+Set `VITE_API_URL` in the frontend service to the backend's public URL, without
+a trailing slash or `/api` (for example, `https://tu-backend.up.railway.app`).
+Vite embeds this value during the frontend build, so redeploy the frontend after
+changing it. The frontend sends session cookies to the API.
+
+Set `FRONTEND_ORIGINS` in the backend service to the frontend's exact public
+origin (for example, `https://tu-frontend.up.railway.app`). If there are multiple
+frontend origins, separate them with commas.
+
 The checkout's alias and QR are still demonstrations. Submitting a simulated
 payment creates a pending order; it does not verify or process a real payment.
 Do not use the payment simulation as proof of payment in production.
